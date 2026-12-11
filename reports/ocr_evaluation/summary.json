@@ -1,0 +1,9 @@
+{
+  "images": 25,
+  "exact_matches": 9,
+  "exact_match_accuracy": 0.36,
+  "character_error_rate": 0.33766233766233766,
+  "format_valid_predictions": 8,
+  "format_valid_prediction_rate": 0.32,
+  "warning": "The OCR dataset is very small; these are diagnostic, not production metrics."
+}

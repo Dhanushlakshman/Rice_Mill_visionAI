@@ -1,0 +1,24 @@
+model: yolo11n.pt
+data: D:/vehicle_data/processed/plate_detection/data.yaml
+
+# Second POC run: allow the complete nano network to adapt to number plates.
+epochs: 75
+imgsz: 640
+batch: 4
+device: 0
+workers: 0
+patience: 25
+seed: 42
+deterministic: true
+amp: true
+close_mosaic: 10
+
+project: D:/rice-mill-vision-ai/runs/detect
+name: plate_detector_v1_refined
+exist_ok: true
+
+degrees: 5.0
+translate: 0.10
+scale: 0.30
+fliplr: 0.50
+mosaic: 1.0

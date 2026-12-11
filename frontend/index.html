@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Rice Mill Vision AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2336ad70'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='25' font-family='Arial' font-weight='700' fill='white'%3ERM%3C/text%3E%3C/svg%3E"/>
+  <link rel="stylesheet" href="/static/styles.css"/>
+  <link rel="stylesheet" href="/static/mvp.css"/>
+  <link rel="stylesheet" href="/static/clock.css"/>
+  <link rel="stylesheet" href="/static/theme.css"/>
+  <link rel="stylesheet" href="/static/demo-details.css"/>
+  <link rel="stylesheet" href="/static/chat-widget.css"/>
+  <link rel="stylesheet" href="/static/overview-dashboard.css"/>
+  <link rel="stylesheet" href="/static/workflow-time.css"/>
+  <link rel="stylesheet" href="/static/live-upload.css"/>
+  <style>.mvp-nav{grid-template-columns:repeat(2,1fr)}@media(max-width:620px){.topbar{padding:0 8px;gap:7px}.topbar>div:nth-child(2) p{display:none}.brand-mark{width:36px;height:36px}.status-pill{padding:6px 8px}}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">RM</div>
+    <div><h1>Rice Mill Vision AI</h1><p>Inbound and Outbound Mill Operations · அரிசி ஆலை செயல்பாடுகள்</p></div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Change colour theme">☀ Light</button>
+    <div id="systemClock" class="system-clock"><strong>--:--:--</strong><small>India Standard Time</small></div>
+    <div id="systemStatus" class="status-pill idle">READY</div>
+  </header>
+
+  <nav class="mvp-nav" aria-label="MVP navigation">
+    <button class="nav-item active" data-page="overview"><b>1</b><span>Overview<small>மொத்த நிலை</small></span></button>
+    <button class="nav-item demo-nav" data-page="full-workflow"><b>2</b><span>Full Demo<small>முழு செயல்விளக்கம்</small></span></button>
+  </nav>
+
+  <main>
+    <section id="page-overview" class="mvp-page active">
+      <section class="hero panel">
+        <div><span class="eyebrow">ONE OPERATIONS CONTROL CENTER</span><h2>From gate entry to inward receipt and outbound loading.</h2><p>Vehicle recognition, unloading activity, inward reconciliation and dispatch package counting in one workflow.</p></div>
+        <div class="hero-badge"><strong>LIVE POC</strong><span>Human verification built in</span></div>
+      </section>
+      <section class="panel overview-upload" id="overviewUpload">
+        <div class="overview-upload-head">
+          <div><span class="overview-eyebrow">ANALYZE A NEW VIDEO</span><h3>Upload demo video</h3><p>Upload one MP4 and every card below fills in as each stage finishes.</p></div>
+          <div class="overview-upload-actions"><button id="overviewResetButton" class="overview-reset-button" title="Show zero values and start a fresh demo. Nothing is deleted.">↺ Reset dashboard</button><button data-go="full-workflow" class="owner-open-demo">Open details</button></div>
+        </div>
+        <div id="overviewViewBanner" class="overview-view-banner hidden"></div>
+        <label id="overviewDropzone" class="overview-dropzone" for="overviewUploadFile">
+          <input id="overviewUploadFile" type="file" accept="video/mp4,.mp4" hidden/>
+          <span class="overview-dz-icon" aria-hidden="true">⇪</span>
+          <span class="overview-dz-text"><strong>Choose a video</strong> or drag and drop an MP4 here</span>
+          <small id="overviewUploadInfo">MP4 only · up to 500 MB · stitched demo layout (about 63 s, five stages)</small>
+        </label>
+        <div id="overviewRunProgress" class="hidden">
+          <div class="progress-copy"><span id="overviewRunMessage">Preparing</span><strong id="overviewRunPercent">0%</strong></div>
+          <div class="progress-track"><div id="overviewRunBar"></div></div>
+          <div class="overview-stage-chips">
+            <span id="overviewChip-entry" data-status="WAITING">1 · Entry</span><span id="overviewChip-unloading" data-status="WAITING">2 · Unloading</span><span id="overviewChip-counter" data-status="WAITING">3 · Bag Counter</span><span id="overviewChip-loading" data-status="WAITING">4 · Loading</span><span id="overviewChip-exit" data-status="WAITING">5 · Exit</span>
+          </div>
+        </div>
+      </section>
+      <div id="overviewMetrics" class="owner-kpi-grid" aria-label="Owner headline KPIs"></div>
+      <div class="owner-dashboard-grid">
+        <section class="panel owner-dashboard-card owner-flow-card">
+          <div class="owner-card-heading"><div><span>RECORDED OPERATIONS</span><h3>Mill process flow</h3><p>Operational records saved in the local database</p></div><span class="owner-live-dot">LOCAL</span></div>
+          <div id="overviewProcessFlow" class="owner-process-flow"></div>
+        </section>
+        <section class="panel owner-dashboard-card owner-control-card">
+          <div class="owner-card-heading"><div><span>CONTROL DESK</span><h3>Verification health</h3><p>Items requiring owner or operator attention</p></div></div>
+          <div id="overviewControlHealth"></div>
+        </section>
+        <section class="panel owner-dashboard-card owner-throughput-card">
+          <div class="owner-card-heading"><div><span>THROUGHPUT</span><h3>Inbound and outbound counts</h3><p>Verified values and vision estimates are shown separately</p></div></div>
+          <div id="overviewThroughput"></div>
+        </section>
+        <section class="panel owner-dashboard-card owner-demo-card">
+          <div class="owner-card-heading"><div><span>POC SNAPSHOT</span><h3>Latest Full Demo</h3><p>Demo results are not mixed into production journeys</p></div><button data-go="full-workflow" class="owner-open-demo">Open demo</button></div>
+          <div id="overviewDemoSnapshot"></div>
+        </section>
+      </div>
+      <section class="panel owner-data-note"><strong>Owner view principle</strong><p>Counts marked <b>Estimated</b> require operator confirmation. Weight and productivity KPIs appear only when their required source data is available.</p></section>
+    </section>
+
+    <section id="page-full-workflow" class="mvp-page">
+      <div class="page-heading"><div><span>ONE VIDEO · FIVE AI STAGES</span><h2>Combined Customer Demo Workflow</h2><p>ஒரே காணொளியில் முழு அரிசி ஆலை செயல்விளக்கம்</p></div><span class="tag review">DEMO · DIFFERENT VEHICLES</span></div>
+      <section class="panel demo-notice"><strong>Demo-safe mode</strong><p>This stitched video demonstrates the process. Each stage is analyzed and stored, but the system will not claim that different vehicles form one real journey.</p></section>
+      <section class="panel full-workflow-controls">
+        <div class="workflow-upload">
+          <div class="workflow-mode"><strong>Video source</strong><label><input type="radio" name="fullMode" value="stitched" checked/> One stitched video</label><label><input type="radio" name="fullMode" value="stages"/> Separate clip for each stage</label></div>
+          <div id="fullUploadStitched" class="workflow-upload-row"><input id="fullUploadFile" type="file" accept="video/mp4,.mp4"/><span id="fullUploadInfo">Using the built-in demo video (Full_video.mp4). Upload an MP4 to analyze your own.</span></div>
+          <div id="fullUploadStages" class="hidden">
+            <div class="stage-upload"><strong>1 · Entry</strong><input id="stageFile-entry" type="file" accept="video/mp4,.mp4"/><span id="stageStatus-entry">No clip</span></div>
+            <div class="stage-upload"><strong>2 · Unloading</strong><input id="stageFile-unloading" type="file" accept="video/mp4,.mp4"/><span id="stageStatus-unloading">No clip</span></div>
+            <div class="stage-upload"><strong>3 · Bag Counter</strong><input id="stageFile-counter" type="file" accept="video/mp4,.mp4"/><span id="stageStatus-counter">No clip</span></div>
+            <div class="stage-upload"><strong>4 · Rice Loading</strong><input id="stageFile-loading" type="file" accept="video/mp4,.mp4"/><span id="stageStatus-loading">No clip</span></div>
+            <div class="stage-upload"><strong>5 · Exit</strong><input id="stageFile-exit" type="file" accept="video/mp4,.mp4"/><span id="stageStatus-exit">No clip</span></div>
+            <p id="fullStageUploadHint" class="upload-hint">Upload one clip per stage.</p>
+          </div>
+          <div class="workflow-run-row">
+            <label class="workflow-autostart"><input id="fullAutoStart" type="checkbox" checked/> Start analysis automatically after upload</label>
+            <button id="fullWorkflowRunButton">Analyze Complete Demo</button>
+          </div>
+        </div>
+        <!-- Standard demo settings. Not shown to the user; read by app.js when analysis starts. -->
+        <div hidden>
+          <input id="fullVideoPath" type="hidden" value="D:\rice-mill-vision-ai\videos\final_video\Full_video.mp4"/>
+          <input id="entryStart" type="hidden" value="0.00"/><input id="entryEnd" type="hidden" value="8.75"/>
+          <input id="unloadingStart" type="hidden" value="8.75"/><input id="unloadingEnd" type="hidden" value="20.25"/>
+          <input id="counterStart" type="hidden" value="20.25"/><input id="counterEnd" type="hidden" value="33.72"/>
+          <input id="loadingStart" type="hidden" value="33.72"/><input id="loadingEnd" type="hidden" value="53.95"/>
+          <input id="exitStart" type="hidden" value="53.95"/><input id="exitEnd" type="hidden" value="63.23"/>
+          <input id="fullFrameStride" type="hidden" value="3"/><input id="fullDetectorConfidence" type="hidden" value="0.08"/><input id="fullMinimumVotes" type="hidden" value="2"/>
+        </div>
+      </section>
+      <section class="video-grid"><article class="panel video-card"><div class="section-title"><span>FULL</span><div><h3>Combined source video</h3><p>Play the complete customer demonstration</p></div></div><video id="fullWorkflowInputVideo" controls muted preload="metadata" src="/media/full-workflow/input"></video></article><article class="panel video-card"><div class="section-title"><span>AI</span><div><h3 id="workflowOutputTitle">Stage analysis output</h3><p>Select a completed stage below</p></div></div><div id="workflowOutputPlaceholder" class="placeholder">Stage output appears here</div><video id="workflowOutputVideo" class="hidden" controls muted preload="metadata"></video></article></section>
+      <section id="fullWorkflowProgress" class="panel progress-panel hidden"><div class="progress-copy"><span id="fullWorkflowProgressMessage">Preparing</span><strong id="fullWorkflowProgressPercent">0%</strong></div><div class="progress-track"><div id="fullWorkflowProgressBar"></div></div><p id="fullWorkflowError" class="error"></p></section>
+      <section class="workflow-timeline" id="workflowTimeline"><article id="workflowStage-entry" data-status="WAITING"><b>1</b><span>Gate Entry</span><small>WAITING</small></article><article id="workflowStage-unloading" data-status="WAITING"><b>2</b><span>Paddy Unloading</span><small>WAITING</small></article><article id="workflowStage-counter" data-status="WAITING"><b>3</b><span>Bag Counter</span><small>WAITING</small></article><article id="workflowStage-loading" data-status="WAITING"><b>4</b><span>Rice Loading</span><small>WAITING</small></article><article id="workflowStage-exit" data-status="WAITING"><b>5</b><span>Exit Gate</span><small>WAITING</small></article></section>
+      <section id="fullWorkflowResults" class="hidden"><div id="fullWorkflowMetrics" class="metric-grid"></div><div id="fullWorkflowStageCards" class="workflow-detail-list"></div><section class="downloads"><a href="/download/full-workflow/summary">Download consolidated JSON</a></section></section>
+      <section class="panel result-panel"><div class="section-title"><span>RUN</span><div><h3>Saved Demo Runs</h3><p>Idempotent results stored separately from production journeys</p></div><button class="secondary-button" onclick="loadFullWorkflowRuns()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Run</th><th>Completed time</th><th>Status</th><th>Video</th><th>Stages</th></tr></thead><tbody id="fullWorkflowRunRows"><tr><td colspan="5">No combined demo runs saved yet.</td></tr></tbody></table></div></section>
+    </section>
+
+    <section id="page-gate" class="mvp-page">
+      <div class="page-heading"><div><span>STEP 1</span><h2>Gate Entry & Number Plate</h2><p>வாகன நுழைவு மற்றும் நம்பர் பிளேட் சரிபார்ப்பு</p></div></div>
+      <section class="control-grid panel">
+        <label class="wide">Entry video path<input id="videoPath" value="D:\rice-mill-vision-ai\videos\entry_video\short_video_plate_detection.mp4"/></label>
+        <div class="upload-control"><label>Upload another MP4<input id="videoFile" type="file" accept="video/mp4,.mp4"/></label><button id="uploadButton" class="secondary-button">Upload MP4</button><span id="uploadStatus"></span></div>
+        <label>Frame stride<input id="frameStride" type="number" min="1" max="12" value="3"/></label>
+        <label>Detector confidence<input id="detectorConfidence" type="number" min="0.01" max="0.75" step="0.01" value="0.08"/></label>
+        <label>Required votes<input id="minimumVotes" type="number" min="1" max="10" value="2"/></label>
+        <button id="runButton">Analyze Gate Video</button>
+      </section>
+      <section id="progressPanel" class="panel progress-panel hidden"><div class="progress-copy"><span id="progressMessage">Preparing</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><p id="errorMessage" class="error"></p></section>
+      <section class="video-grid"><article class="panel video-card"><div class="section-title"><span>IN</span><div><h3>Source video</h3><p>Original gate camera</p></div></div><video id="inputVideo" controls muted preload="metadata" src="/media/input"></video></article><article class="panel video-card"><div class="section-title"><span>AI</span><div><h3>ANPR output</h3><p>Detected and tracked plate</p></div></div><div id="outputPlaceholder" class="placeholder">Run analysis to generate evidence</div><video id="outputVideo" class="hidden" controls muted preload="metadata"></video></article></section>
+      <section id="resultsSection" class="hidden"><div id="metrics" class="metric-grid"></div><section class="panel result-panel"><div class="section-title"><span>R</span><div><h3>Vehicle results</h3><p>Multi-frame plate decision</p></div></div><div class="table-wrap"><table><thead><tr><th>Track</th><th>Final plate</th><th>Status</th><th>Votes</th><th>OCR confidence</th><th>Seen</th></tr></thead><tbody id="vehicleRows"></tbody></table></div></section><section class="panel result-panel"><div class="section-title"><span>F</span><div><h3>Frame evidence</h3><p>OCR readings for audit</p></div></div><div class="table-wrap"><table><thead><tr><th>Frame</th><th>Time</th><th>Track</th><th>OCR text</th><th>Normalized</th><th>Confidence</th><th>Valid</th></tr></thead><tbody id="observationRows"></tbody></table></div></section><section class="downloads"><a href="/download/summary">JSON report</a><a href="/download/observations">Observations CSV</a><a href="/download/video">Annotated video</a></section></section>
+      <section class="panel result-panel"><div class="section-title"><span>LOG</span><div><h3>Gate Entry Log</h3><p>Confirm or correct the plate before unloading</p></div><button class="secondary-button" onclick="loadGateEvents()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Entry time</th><th>Detected</th><th>Final plate</th><th>Confidence</th><th>Review</th><th>Evidence</th><th>Action</th></tr></thead><tbody id="gateEventRows"><tr><td colspan="8">No gate entries recorded.</td></tr></tbody></table></div></section>
+    </section>
+
+    <section id="page-unloading" class="mvp-page">
+      <div class="page-heading"><div><span>STEP 2</span><h2>Paddy Unloading Activity</h2><p>நெல் இறக்கும் நேரம் மற்றும் பணியாளர் கண்காணிப்பு</p></div></div>
+      <section class="panel result-panel" id="unloadingSection"><div class="unloading-controls"><label class="unloading-path">Unloading video path<input id="unloadingVideoPath" value="D:\rice-mill-vision-ai\videos\paddy_unloading\Rice_Unloading_mill.mp4"/></label><label>Gate Entry journey<select id="unloadingGateEvent"><option value="">Select Gate Entry (required)</option></select></label><label>Mode<select id="unloadingMode"><option value="CONVEYOR">Conveyor</option><option value="MANUAL">Manual carry</option><option value="OTHER">Other</option></select></label><button id="unloadingRunButton">Analyze Unloading</button></div><p class="session-note">A Gate Entry selection is required to prevent unlinked duplicate sessions.</p><div id="unloadingProgress" class="unloading-progress hidden"><div class="progress-copy"><span id="unloadingProgressMessage">Preparing</span><strong id="unloadingProgressPercent">0%</strong></div><div class="progress-track"><div id="unloadingProgressBar"></div></div><p id="unloadingError" class="error"></p></div></section>
+      <section id="unloadingResults" class="hidden"><div id="unloadingMetrics" class="metric-grid"></div><section class="video-grid"><article class="panel video-card"><div class="section-title"><span>IN</span><div><h3>Unloading source</h3><p>Original camera video</p></div></div><video id="unloadingInputVideo" controls muted preload="metadata" src="/media/unloading/input"></video></article><article class="panel video-card"><div class="section-title"><span>AI</span><div><h3>Activity output</h3><p>Workers, motion and active state</p></div></div><video id="unloadingOutputVideo" controls muted preload="metadata"></video></article></section><section class="downloads"><a href="/download/unloading/summary">JSON report</a><a href="/download/unloading/observations">Activity CSV</a><a href="/api/unloading/evidence" target="_blank">Evidence image</a></section></section>
+      <section class="panel result-panel"><div class="section-title"><span>KPI</span><div><h3>Unloading Sessions & KPIs</h3><p>Time, estimated bags and verified productivity</p></div><button class="secondary-button" onclick="loadUnloadingSessions()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Session</th><th>Recorded time</th><th>Gate</th><th>Plate</th><th>Mode</th><th>Duration</th><th>Bag count</th><th>Rate</th><th>Weight</th><th>Workers</th><th>Action</th></tr></thead><tbody id="unloadingSessionRows"><tr><td colspan="11">No unloading sessions recorded.</td></tr></tbody></table></div></section>
+    </section>
+
+    <section id="page-counter" class="mvp-page">
+      <div class="page-heading"><div><span>OUTBOUND DISPATCH</span><h2>Loading Bay Vehicle Session</h2><p>வாகனத்தில் மூட்டைகள் / பொதிகள் ஏற்றுதல்</p></div></div>
+      <section class="panel loading-form">
+        <label class="loading-video">Loading video path<input id="loadingVideoPath" value="D:\rice-mill-vision-ai\videos\loading_rice_bag\Loading_bags.mp4"/></label>
+        <label>Vehicle plate<input id="loadingVehiclePlate" value="TN01AB1234" placeholder="TN01AB1234"/></label>
+        <label>Dispatch order<input id="loadingDispatchOrder" value="DO-001" placeholder="DO-001"/></label>
+        <label>Customer<input id="loadingCustomer" placeholder="Customer name (optional)"/></label>
+        <label>Product<input id="loadingProduct" value="Packaged goods - cartons"/></label>
+        <label>Expected packages<input id="loadingExpectedCount" type="number" min="0" value="6"/></label>
+        <label>Weight per package (kg)<input id="loadingPackageWeight" type="number" min="0.01" step="0.01" placeholder="Optional"/></label>
+        <button id="loadingRunButton">Analyze Loading Session</button>
+      </section>
+      <section id="loadingProgress" class="panel progress-panel hidden"><div class="progress-copy"><span id="loadingProgressMessage">Preparing</span><strong id="loadingProgressPercent">0%</strong></div><div class="progress-track"><div id="loadingProgressBar"></div></div><p id="loadingError" class="error"></p></section>
+      <section id="loadingResults" class="hidden"><div id="loadingMetrics" class="metric-grid"></div><section class="video-grid"><article class="panel video-card"><div class="section-title"><span>IN</span><div><h3>Loading source</h3><p>Packages moving toward vehicle</p></div></div><video id="loadingInputVideo" controls muted preload="metadata" src="/media/loading-bay/input"></video></article><article class="panel video-card"><div class="section-title"><span>COUNT</span><div><h3>Loading evidence</h3><p>Line crossing and running total</p></div></div><video id="loadingOutputVideo" controls muted preload="metadata"></video></article></section><section class="downloads"><a href="/download/loading-bay/summary">Session JSON</a><a href="/download/loading-bay/events">Crossing events CSV</a><button onclick="loadLoadingSessions()">Refresh sessions</button></section></section>
+      <section class="panel result-panel"><div class="section-title"><span>LOAD</span><div><h3>Vehicle Loading Sessions</h3><p>Expected, counted, verified and loading-speed KPIs</p></div><button class="secondary-button" onclick="loadLoadingSessions()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Session</th><th>Time</th><th>Vehicle</th><th>Dispatch</th><th>Product</th><th>Expected</th><th>Counted</th><th>Speed</th><th>Weight</th><th>Status</th><th>Action</th></tr></thead><tbody id="loadingSessionRows"><tr><td colspan="11">No loading sessions recorded.</td></tr></tbody></table></div></section>
+      <section class="panel info-banner"><strong>Video finding</strong><p>The supplied clip contains cardboard cartons. It is counted as packages. Use actual rice-bag footage or a trained rice-bag detector before labelling production results as rice bags.</p></section>
+    </section>
+
+    <section id="page-inward" class="mvp-page">
+      <div class="page-heading"><div><span>STEP 4</span><h2>Paddy Inward Receipt</h2><p>சரிபார்க்கப்பட்ட நெல் வரவு பதிவு</p></div><button class="secondary-button" onclick="loadInwardReceipts()">Refresh</button></div>
+      <section class="panel result-panel"><div class="section-title"><span>GRN</span><div><h3>Vehicle-wise inward reconciliation</h3><p>Plate, verified bags, weight and unloading time</p></div></div><div class="table-wrap"><table><thead><tr><th>Receipt</th><th>Recorded time</th><th>Vehicle</th><th>Gate</th><th>Unloading session</th><th>Bags</th><th>Weight</th><th>Duration</th><th>Status</th></tr></thead><tbody id="inwardRows"><tr><td colspan="9">No inward records yet.</td></tr></tbody></table></div></section>
+      <section class="panel info-banner"><strong>Approval rule</strong><p>An inward receipt becomes READY only after the number plate and bag count are both operator-verified.</p></section>
+    </section>
+
+    <section id="page-exit" class="mvp-page">
+      <div class="page-heading"><div><span>FINAL CONTROL POINT</span><h2>Exit Gate & Journey Matching</h2><p>வாகன வெளியேற்றம் மற்றும் பயண சரிபார்ப்பு</p></div></div>
+      <section class="control-grid panel">
+        <label class="wide">Exit video path<input id="exitVideoPath" value="D:\rice-mill-vision-ai\videos\exit_video\exit_video.mp4"/></label>
+        <label>Frame stride<input id="exitFrameStride" type="number" min="1" max="12" value="3"/></label>
+        <label>Detector confidence<input id="exitDetectorConfidence" type="number" min="0.01" max="0.75" step="0.01" value="0.08"/></label>
+        <label>Required votes<input id="exitMinimumVotes" type="number" min="1" max="10" value="2"/></label>
+        <button id="exitRunButton">Analyze Exit Video</button>
+      </section>
+      <section id="exitProgress" class="panel progress-panel hidden"><div class="progress-copy"><span id="exitProgressMessage">Preparing</span><strong id="exitProgressPercent">0%</strong></div><div class="progress-track"><div id="exitProgressBar"></div></div><p id="exitError" class="error"></p></section>
+      <section id="exitResults" class="hidden"><div id="exitMetrics" class="metric-grid"></div><section class="video-grid"><article class="panel video-card"><div class="section-title"><span>OUT</span><div><h3>Exit source</h3><p>Original exit camera video</p></div></div><video id="exitInputVideo" controls muted preload="metadata" src="/media/exit-gate/input"></video></article><article class="panel video-card"><div class="section-title"><span>ANPR</span><div><h3>Exit evidence</h3><p>Tracked plates and review evidence</p></div></div><video id="exitOutputVideo" controls muted preload="metadata"></video></article></section><section class="downloads"><a href="/download/exit-gate/summary">Session JSON</a><a href="/download/exit-gate/observations">OCR observations CSV</a></section></section>
+      <section class="panel result-panel"><div class="section-title"><span>EXIT</span><div><h3>Exit Events & Journey Match</h3><p>Confirm the plate; exact matches close the existing vehicle journey</p></div><button class="secondary-button" onclick="loadExitEvents()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Event</th><th>Exit time</th><th>Detected</th><th>Final plate</th><th>Confidence</th><th>Entry</th><th>Loading</th><th>Dwell</th><th>Match</th><th>Action</th></tr></thead><tbody id="exitEventRows"><tr><td colspan="10">No exit events recorded yet.</td></tr></tbody></table></div></section>
+      <section class="panel info-banner"><strong>Sample limitation</strong><p>This clip is a public-road scene with multiple vehicles, not a controlled mill exit. Confirm only evidence you can visually verify; unmatched exits remain open for investigation.</p></section>
+    </section>
+
+    <section id="page-assistant" class="mvp-page">
+      <div class="page-heading"><div><span>OWNER VIEW</span><h2>Rice Mill Owner Assistant</h2><p>உங்கள் மில் தரவை எளிய கேள்விகளில் கேளுங்கள்</p></div></div>
+      <section class="panel chat-shell">
+        <div id="chatMessages" class="chat-messages"><div class="chat-message assistant"><b>Owner Assistant</b><p>Vanakkam! Ask me about vehicles, bag counts, unloading time, paddy weight or pending reviews.</p></div></div>
+        <div class="quick-questions"><button data-question="How many bags are pending verification?">Pending bags</button><button data-question="What is the latest vehicle?">Latest vehicle</button><button data-question="How many exit events are unmatched?">Exit status</button><button data-question="How many packages were loaded or dispatched?">Loaded packages</button></div>
+        <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask: How many bags were unloaded?" autocomplete="off"/><button type="submit">Ask</button></form>
+        <p class="chat-source">Answers come only from this project’s local SQLite database.</p>
+      </section>
+    </section>
+  </main>
+
+  <aside class="owner-chat-widget" aria-label="Rice Mill AI Assistant">
+    <section id="ownerChatPanel" class="owner-chat-panel hidden" role="dialog" aria-modal="false" aria-labelledby="ownerChatTitle">
+      <header class="owner-chat-header">
+        <div class="owner-chat-avatar" aria-hidden="true">AI</div>
+        <div><strong id="ownerChatTitle">Mill Owner Assistant</strong><span><i></i> Ask in simple English or Tamil</span></div>
+        <button id="ownerChatReset" class="owner-chat-reset" type="button" aria-label="Clear conversation" title="Clear conversation">Clear</button>
+        <button id="ownerChatClose" class="owner-chat-close" type="button" aria-label="Close assistant">&times;</button>
+      </header>
+      <div id="ownerChatMessages" class="owner-chat-messages" aria-live="polite">
+        <div class="owner-chat-message assistant"><b>Mill Assistant</b><p>Vanakkam! Ask naturally about the latest demo, vehicle plates, bag counts, unloading, loading, workers, weight or pending reviews.</p></div>
+      </div>
+      <div id="ownerChatQuick" class="owner-chat-quick" aria-label="Suggested questions">
+        <button type="button" data-chat-question="Give me the complete status">Complete status</button>
+        <button type="button" data-chat-question="How many bags were counted?">Bag counts</button>
+        <button type="button" data-chat-question="What are the entry and exit plates?">Vehicle plates</button>
+        <button type="button" data-chat-question="What items are pending review?">Pending reviews</button>
+      </div>
+      <form id="ownerChatForm" class="owner-chat-form">
+        <input id="ownerChatInput" maxlength="500" placeholder="Ask a mill question..." autocomplete="off" aria-label="Ask the Mill Owner Assistant"/>
+        <button id="ownerChatSend" type="submit" aria-label="Send question">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 22 12 3 3.5v6.6l13.6 1.9L3 13.9z"/></svg>
+        </button>
+      </form>
+      <p class="owner-chat-source">Answers use the latest demo and local SQLite records.</p>
+    </section>
+    <button id="ownerChatLauncher" class="owner-chat-launcher" type="button" aria-label="Open Mill Owner Assistant" aria-controls="ownerChatPanel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 5h10V7H7v2Zm0 4h7v-2H7v2Z"/></svg>
+      <span>Ask AI</span><i></i>
+    </button>
+  </aside>
+  <footer>Rice Mill Vision AI · Diagnostic MVP · Operator verification required</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

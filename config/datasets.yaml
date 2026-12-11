@@ -1,0 +1,32 @@
+# Source paths are centralized here. The downloaded directory on this machine is
+# misspelled "vechicle_data"; expected_dataset_root records the requested path.
+dataset_root: "D:/vechicle_data"
+expected_dataset_root: "D:/vehicle_data"
+prepared_root: "D:/vehicle_data"
+archive_sources:
+  - "D:/vechicle_data.zip"
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  seed: 42
+
+source_folders:
+  - Annotations
+  - Indian_Number_Plates
+  - number_plate_annos_ocr
+  - number_plate_images_ocr
+
+datasets:
+  - name: plate_detection
+    type: detection
+    images: Indian_Number_Plates/Sample_Images
+    annotations: Annotations/Annotations
+  - name: plate_detection_with_ocr
+    type: ocr
+    images: number_plate_images_ocr/number_plate_images_ocr
+    annotations: number_plate_annos_ocr/number_plate_annos_ocr
+
+report_output: reports/dataset_audit
+audit_report_source: "D:/rice-mill-vision-ai/reports/dataset_audit"

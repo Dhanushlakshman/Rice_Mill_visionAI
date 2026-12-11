@@ -1,0 +1,12 @@
+# Single dependency file for dataset tools, YOLO training/inference, OCR and UI.
+# Recommended runtime: existing D:\conda\envs\ai_gpu (Python 3.10, CUDA PyTorch).
+numpy==2.2.6
+Pillow>=11.0,<13
+PyYAML==6.0.2
+opencv-contrib-python==4.10.0.84
+ultralytics==8.4.231
+paddlepaddle==3.3.1
+paddleocr==3.8.0
+chardet==5.2.0
+fastapi==0.115.14
+uvicorn[standard]>=0.30,<1

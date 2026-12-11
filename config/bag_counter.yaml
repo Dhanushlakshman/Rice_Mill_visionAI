@@ -1,0 +1,16 @@
+# Fixed-camera conveyor counter calibrated for videos/counter_video/counter_video.mp4.
+counter_method: contrast_line_crossing
+workflow_label: PADDY BAG COUNTER
+object_label: PADDY BAG
+line_y_ratio: 0.73
+line_left_ratio: 0.36
+line_right_ratio: 0.56
+line_band_height_ratio: 0.035
+light_pixel_threshold: 90
+occupancy_high_threshold: 0.45
+occupancy_low_threshold: 0.25
+smoothing_frames: 3
+minimum_event_gap_seconds: 0.5
+
+# Future production detector: set this after training a paddy-bag dataset.
+custom_model_path: models/bag_detector_best.pt

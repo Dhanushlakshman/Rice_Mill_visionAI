@@ -1,0 +1,26 @@
+model: yolo11n.pt
+data: D:/vehicle_data/processed/plate_detection/data.yaml
+
+# Conservative settings for an RTX 3050 Laptop GPU with 4 GB VRAM.
+epochs: 50
+imgsz: 640
+batch: 2
+device: 0
+workers: 0
+patience: 15
+seed: 42
+deterministic: true
+amp: true
+freeze: 10
+close_mosaic: 10
+
+project: D:/rice-mill-vision-ai/runs/detect
+name: plate_detector_v1
+exist_ok: true
+
+# Mild augmentation; the source dataset is extremely small.
+degrees: 5.0
+translate: 0.10
+scale: 0.30
+fliplr: 0.50
+mosaic: 1.0

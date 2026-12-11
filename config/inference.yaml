@@ -1,0 +1,26 @@
+model: D:/rice-mill-vision-ai/models/plate_detector_v1_best.pt
+imgsz: 640
+confidence: 0.25
+iou: 0.45
+device: 0
+
+plate_crop:
+  padding_ratio: 0.08
+  minimum_size: 4
+
+enhancement:
+  target_height: 96
+  clahe_clip_limit: 2.0
+  denoise: true
+
+ocr:
+  model_name: PP-OCRv5_mobile_rec
+  device: cpu
+  minimum_confidence: 0.25
+  cache_dir: D:/rice-mill-vision-ai/models/paddleocr
+
+validation:
+  require_valid_indian_format: true
+
+multi_frame_voting:
+  minimum_observations: 3

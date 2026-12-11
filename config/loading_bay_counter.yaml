@@ -1,0 +1,16 @@
+# Fixed-camera loading-bay counter calibrated for Loading_bags.mp4.
+counter_method: contrast_line_crossing
+workflow_label: LOADING BAY PACKAGE COUNTER
+object_label: PACKAGE
+line_y_ratio: 0.528
+line_left_ratio: 0.5625
+line_right_ratio: 0.797
+line_band_height_ratio: 0.006
+light_pixel_threshold: 105
+occupancy_high_threshold: 0.45
+occupancy_low_threshold: 0.30
+smoothing_frames: 1
+minimum_event_gap_seconds: 1.0
+minimum_clear_frames: 5
+counting_direction_label: TOWARD VEHICLE
+custom_model_path: models/rice_bag_detector_best.pt

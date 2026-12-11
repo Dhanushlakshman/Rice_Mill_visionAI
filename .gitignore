@@ -1,0 +1,39 @@
+# Python / environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.tmp-pip/
+
+# Training output, model weights and downloaded models (large; not source)
+runs/
+models/*.pt
+models/paddleocr/
+weights/
+yolo11n.pt
+
+# Videos (demo footage and uploads are large and may be private)
+videos/
+
+# Local runtime state (databases, demo view, operator verifications)
+data/*.db
+data/*.db-*
+data/*.json
+
+# Generated analysis output: keep only the written reports (*.md) and small summaries
+reports/*
+!reports/*.md
+!reports/training/
+!reports/dataset_audit/
+reports/dataset_audit/*.csv
+!reports/ocr_evaluation/
+reports/ocr_evaluation/*.csv
+
+# Local safety snapshots and third-party reference code
+backups/
+reference/
+
+# Editor / assistant local files
+.claude/
+.vscode/
+.idea/

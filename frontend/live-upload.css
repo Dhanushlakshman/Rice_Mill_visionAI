@@ -1,0 +1,42 @@
+/* Full Demo: video upload controls and live stage states. Remove this file and its <link> to undo. */
+#page-full-workflow .hidden{display:none!important}
+.workflow-upload{grid-column:1/-1;display:grid;gap:10px;padding:12px 14px;border:1px dashed var(--line,#cfd8d3);border-radius:12px}
+.workflow-mode{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.workflow-mode label,.workflow-autostart{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.workflow-run-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.workflow-upload-row,.stage-upload{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.stage-upload strong{min-width:130px;font-size:13px}
+.workflow-upload input[type=file]{max-width:100%;font-size:12px}
+.workflow-upload .success{color:#1f8a52}
+.workflow-upload .error{color:#c0392b}
+.upload-hint{margin:2px 0 0;font-size:12px;color:var(--muted,#6b7a72)}
+.overview-upload{display:grid;gap:14px;margin-bottom:14px}
+.overview-upload .hidden{display:none!important}
+.overview-upload-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.overview-upload-head h3{margin:2px 0 4px;font-size:20px}
+.overview-upload-head p{margin:0;font-size:13px;color:var(--muted,#6b7a72)}
+.overview-eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:#36ad70}
+.overview-upload-actions{display:flex;flex-wrap:wrap;gap:8px}
+.overview-reset-button{padding:9px 16px;border-radius:999px;border:1px solid var(--line,#cfd8d3);background:transparent;color:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.overview-reset-button:hover:not(:disabled){border-color:#36ad70;color:#1f8a52}
+.overview-reset-button:disabled{opacity:.5;cursor:not-allowed}
+.overview-view-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(224,161,0,.12);border:1px solid rgba(224,161,0,.45);font-size:13px}
+.overview-dropzone{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 16px;border:2px dashed var(--line,#b9c7bf);border-radius:14px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.overview-dropzone:hover,.overview-dropzone.is-dragging{border-color:#36ad70;background:rgba(54,173,112,.08)}
+.overview-dropzone.is-disabled{opacity:.55;cursor:not-allowed}
+.overview-dz-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(54,173,112,.15);color:#1f8a52;font-size:22px;font-weight:700}
+.overview-dz-text{font-size:15px}.overview-dz-text strong{color:#1f8a52}
+.overview-dropzone small{font-size:12px;color:var(--muted,#6b7a72)}
+.overview-dropzone small.success{color:#1f8a52}.overview-dropzone small.error{color:#c0392b;font-weight:600}
+.overview-stage-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.overview-stage-chips span{padding:5px 12px;border-radius:999px;font-size:12px;border:1px solid var(--line,#cfd8d3);color:var(--muted,#6b7a72)}
+.overview-stage-chips span[data-status=RUNNING]{border-color:#e0a100;color:#a87400;font-weight:600}
+.overview-stage-chips span[data-status=COMPLETED]{background:#e6f5ec;border-color:#36ad70;color:#1f8a52}
+.overview-stage-chips span[data-status=FAILED]{background:#fdecea;border-color:#c0392b;color:#c0392b}
+.workflow-verify-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.verify-state{margin-right:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(224,161,0,.14);color:#a87400}
+.verify-state.is-verified{background:#e6f5ec;color:#1f8a52}
+.verify-button{padding:7px 16px;border-radius:999px;border:1px solid #36ad70;background:#36ad70;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.verify-button.secondary{background:transparent;color:#1f8a52}
+.verify-button:hover{filter:brightness(1.07)}
+.stage-live-note{margin:0 0 8px;font-style:italic;color:var(--muted,#6b7a72)}

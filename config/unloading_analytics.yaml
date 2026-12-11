@@ -1,0 +1,28 @@
+model_path: yolo11n.pt
+detector_confidence: 0.20
+detector_iou: 0.45
+image_size: 640
+device: 0
+
+# Motion runs frequently; YOLO worker/vehicle detection runs less often for speed.
+motion_interval_frames: 3
+detection_interval_frames: 15
+motion_pixel_threshold: 20
+motion_ratio_threshold: 0.04
+minimum_persons: 1
+activity_hold_seconds: 1.0
+
+# Full-frame defaults work for both supplied vertical unloading clips.
+roi_left_ratio: 0.0
+roi_top_ratio: 0.0
+roi_right_ratio: 1.0
+roi_bottom_ratio: 1.0
+
+# Camera-specific POC bag-cycle estimation zones. Counts remain review-required
+# until a sack detector is trained from labelled paddy-bag images.
+bag_count_enabled: true
+bag_peak_percentile: 70.0
+conveyor_count_zone: [0.35, 0.20, 0.65, 0.50]
+manual_count_zone: [0.00, 0.25, 0.45, 0.58]
+conveyor_min_event_gap_seconds: 3.0
+manual_min_event_gap_seconds: 1.8

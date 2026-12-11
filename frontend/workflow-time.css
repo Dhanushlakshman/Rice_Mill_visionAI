@@ -1,0 +1,1 @@
+.workflow-detail-kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.workflow-detail-kpi strong{overflow-wrap:anywhere}.workflow-time-notice{color:var(--muted);font-size:10px}@media(max-width:520px){.workflow-detail-kpis{grid-template-columns:1fr 1fr}}

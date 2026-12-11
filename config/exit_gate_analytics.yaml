@@ -1,0 +1,15 @@
+# Camera-specific rear-lane filter for the supplied exit demo clip.
+roi_left_ratio: 0.14
+roi_right_ratio: 0.88
+roi_top_ratio: 0.68
+roi_bottom_ratio: 0.98
+roi_label: EXIT REAR LANE
+target_view: REAR
+
+# The same rear plate fragments into two short tracks after the stitched video
+# is resized. Merge only nearby, highly similar, format-valid readings.
+cross_track_merge: true
+cross_track_similarity: 0.82
+cross_track_max_gap_seconds: 1.5
+minimum_votes: 2
+

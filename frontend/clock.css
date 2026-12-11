@@ -1,0 +1,43 @@
+.system-clock {
+  margin-left: auto;
+  padding: 5px 12px;
+  border-right: 1px solid #294438;
+  text-align: right;
+}
+
+.system-clock strong {
+  display: block;
+  color: #72dfa0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.system-clock small {
+  display: block;
+  margin-top: 2px;
+  color: #8eaa9c;
+  font-size: 9px;
+}
+
+.system-clock + .status-pill {
+  margin-left: 0;
+}
+
+.loading-form {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 12px;
+  align-items: end;
+  padding: 18px;
+}
+
+.loading-form .loading-video {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 620px) {
+  .system-clock small { display: none; }
+  .system-clock { padding: 4px 7px; }
+  .system-clock strong { font-size: 11px; }
+  .loading-form { grid-template-columns: 1fr; }
+}

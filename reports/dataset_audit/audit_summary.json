@@ -1,0 +1,31 @@
+{
+  "dataset_root": "D:\\vechicle_data",
+  "total_files": 95,
+  "dataset_counts": {
+    "plate_detection": {
+      "images": 27,
+      "annotations": 27,
+      "objects": 27,
+      "ocr_labels": 0
+    },
+    "plate_detection_with_ocr": {
+      "images": 20,
+      "annotations": 20,
+      "objects": 25,
+      "ocr_labels": 25
+    }
+  },
+  "classes": {
+    "number_plate": 52
+  },
+  "unique_ocr_labels": 24,
+  "ocr_label_instances": 25,
+  "issues": {
+    "error": 0,
+    "warning": 14
+  },
+  "issue_codes": {
+    "exif_orientation_required": 13,
+    "ocr_format_suspect": 1
+  }
+}

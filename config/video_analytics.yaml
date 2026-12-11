@@ -1,0 +1,27 @@
+model_path: models/plate_detector_v1_best.pt
+detector_confidence: 0.08
+detector_iou: 0.45
+image_size: 640
+device: 0
+
+# Fast POC settings for a 60 FPS, 720x1280 vertical toll/gate clip.
+frame_stride: 3
+ocr_interval_frames: 12
+minimum_votes: 2
+crop_padding_ratio: 0.08
+
+# Focus on the controlled lane and reject large vehicle-shaped false positives.
+roi_top_ratio: 0.40
+roi_bottom_ratio: 1.0
+min_plate_aspect_ratio: 1.6
+max_plate_aspect_ratio: 6.5
+min_box_area_ratio: 0.0003
+max_box_area_ratio: 0.08
+
+tracker_iou_threshold: 0.15
+tracker_max_age_frames: 36
+
+ocr_model_name: PP-OCRv5_mobile_rec
+ocr_device: cpu
+ocr_minimum_confidence: 0.20
+ocr_cache_dir: models/paddleocr
